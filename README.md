@@ -1,13 +1,32 @@
 # Java Fundamentals, OOP, and Algorithms
 
-Coursework from ITAM’s *Algoritmos y Programas I*. Start with [Conecta4](projects/Conecta4/README.md) for a playable Swing game, or use the [OOP index](#oop-index) to go directly to a class that illustrates a concept. The course’s eight Alice worlds live in the [companion visual programming repository](https://github.com/DiegoHuesos/alice2-visual-programming-oop-coursework).
+Java coursework from *Algoritmos y Programas I* at ITAM. The exercises progress from modeling objects and working with arrays to reading files and building interactive desktop applications with Swing. The course’s Alice 2 worlds are in the [companion visual programming repository](https://github.com/DiegoHuesos/alice2-visual-programming-oop-coursework).
 
-| Collection | Contents |
+[Projects](#projects) · [Build and run](#build-and-run) · [OOP index](#oop-index) · [Exercises](#exercises) · [Exams](#exams) · [Archive](#archive)
+
+## Projects
+
+| Project | What to try |
 | --- | --- |
-| [Projects](#projects) | Three applications with their own sources, assets and dependencies. |
-| [Exams](#exams) | Assessments and practice material in separate folders. |
-| [Exercises](#exercises) | Individual exercises grouped by their main topic. |
-| [Archive](#archive) | Original submission ZIPs and Eclipse projects that contain only configuration. |
+| [Conecta4](projects/Conecta4/README.md) | Enter two player names and take turns choosing columns until one player connects four marks. The game’s README includes launch instructions and screenshots. |
+| [CineITAM](projects/CineITAM/) | Enter the number of adult and child tickets and a film rating. The Swing controller calculates the price and checks whether children can attend. |
+| [Sistemas de Ecuaciones](projects/Sistemas%20de%20Ecuaciones/) | Explore Gauss–Jordan elimination and Cramer’s rule, or [run the bundled chemical equation balancer](#chemical-equation-balancer). |
+
+## Build and run
+
+With JDK 8 on your path, try [EjemploArchivos](exercises/file-io/EjemploArchivos/) from the repository root in PowerShell. It reads ten numbers from the included [datos.txt](exercises/file-io/EjemploArchivos/datos.txt). Running from the exercise folder lets Java find the file, and the locale options tell `Scanner` to use a decimal point.
+
+```powershell
+Push-Location 'exercises/file-io/EjemploArchivos'
+try {
+    New-Item -ItemType Directory -Force build | Out-Null
+    javac -encoding UTF-8 -d build src/EjemploArchivos.java
+    if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }
+    java '-Duser.language=en' '-Duser.country=US' -cp build EjemploArchivos
+} finally { Pop-Location }
+```
+
+The first entry is `El dato 0 es: 1.0` and the last is `El dato 9 es: 10.0`. See [Running other examples](#running-other-examples) for main classes, encodings, shared sources and Eclipse setup.
 
 ## OOP index
 
@@ -17,93 +36,14 @@ Coursework from ITAM’s *Algoritmos y Programas I*. Start with [Conecta4](proje
 | Constructor overloading | [CuentaBancaria.java](exercises/oop/CuentaBancaria/src/CuentaBancaria.java) has a no-argument constructor and a constructor that calls `this()` before setting the account details. |
 | Relationships between objects | [AgenciaAutomotriz.java](exercises/oop/AgenciaAutomotriz/src/AgenciaAutomotriz.java) holds an array of cars. [Conecta4.java](projects/Conecta4/src/Conecta4.java) creates two players to keep track of a game. |
 | Inheritance | [VistaConecta4Tablero](projects/Conecta4/src/VistaConecta4Tablero.java) extends Swing’s `JFrame`, and [ControladorConecta4Tablero](projects/Conecta4/src/ControladorConecta4Tablero.java) extends the view. |
-
-## Build and run
-
-Use a JDK with `javac` and `java` on your path. Build one folder at a time because several exercises reuse class names. This PowerShell example uses JDK 8 to read the ten numbers in [datos.txt](exercises/file-io/EjemploArchivos/datos.txt). Run it from the repository root.
-
-```powershell
-$project = 'exercises/file-io/EjemploArchivos'
-$main = 'EjemploArchivos'
-$encoding = 'UTF-8'
-$output = (New-Item -ItemType Directory -Force (Join-Path 'build' $project)).FullName
-$sources = @(Get-ChildItem -LiteralPath (Join-Path $project 'src') -Recurse -Filter '*.java' -File)
-$jars = @(Get-ChildItem -LiteralPath (Join-Path $project 'library') -Filter '*.jar' -File -ErrorAction SilentlyContinue)
-$classPath = (@($output) + @($jars.FullName)) -join [IO.Path]::PathSeparator
-javac -encoding $encoding -cp $classPath -d $output $sources.FullName
-if ($LASTEXITCODE -ne 0) { throw "Compilation failed for $project" }
-
-Push-Location -LiteralPath $project
-try { java '-Duser.language=en' '-Duser.country=US' -cp $classPath $main } finally { Pop-Location }
-```
-
-The locale options tell Java’s `Scanner` to read the decimal points in the supplied file. The program prints ten entries, from `El dato 0 es: 1.0` to `El dato 9 es: 10.0`. To run another example, change the first three variables.
-
-| Project folder | Main class | Source encoding |
-| --- | --- | --- |
-| `projects/Conecta4` | `MainConecta4` (graphical desktop) | UTF-8 |
-| `projects/Sistemas de Ecuaciones` | `GaussJordan` | UTF-8 |
-| `exams/assessments/DiegoHD_Examen3/Examen` | `PruebaSorteo` | windows-1252 |
-| `exercises/swing/ConvertidorUnidadesGUI` | `ConvierteEjecutable` (graphical desktop) | UTF-8 |
-| `exercises/oop/Estudio1` | `Celular` | UTF-8 |
-| `exercises/arrays-and-collections/Compania` | `EjecutableCompania` (include the helper below) | UTF-8 |
-
-Also use Windows-1252 for CineITAM, Estacionamiento1, Examen and ExamenFinalDiego. Some folders contain model classes without a `main` method. Conecta4 has its own [run instructions and screenshots](projects/Conecta4/README.md).
-
-**Eclipse.** Use **File → Import → General → Existing Projects into Workspace** and select the directory containing the desired `.project` file. Set the source encoding in **Properties → Resource**. For a source-only exercise, create a Java project and add its sources. Import [ManejadorArreglosIrma](exercises/arrays-and-collections/ManejadorArreglosIrma/) and [Matriz](exercises/arrays-and-collections/Matriz/) alongside Company. When compiling Fabrica, include [Circulo.java](exercises/oop/Geometr%C3%ADa/src/Circulo.java) from the geometry exercise.
-
-**Compania.** This exercise uses [ManejadorArreglos.java](exercises/arrays-and-collections/ManejadorArreglos/src/ManejadorArreglos.java) to summarize twelve monthly sales figures. In the PowerShell example, add this line immediately before `javac`. In Eclipse, import both projects into the same workspace.
-
-```powershell
-$sources += Get-Item -LiteralPath 'exercises/arrays-and-collections/ManejadorArreglos/src/ManejadorArreglos.java'
-```
-
-Enter the numbers 1 through 12 in month order. The total is 78, the average is 6.5 and six months exceed the average.
-
-**Chemical equation balancer.** To compile the bundled chembal sources and run their JUnit tests, use a JDK 8 and GNU Make. From the repository root on Windows:
-
-```powershell
-Push-Location 'projects/Sistemas de Ecuaciones/chembal'
-mingw32-make test
-java -cp 'build;lib/antlr-3.3-complete.jar' com.berkeleychurchill.chembal.Main 'H2 + O2 = H2O'
-Pop-Location
-```
-
-The expected result is `2H2 + O2 --> 2H2O`. On macOS or Linux, use `make test` and a colon between the two classpath entries.
-
-## Projects
-
-| Folder | What it contains |
-| --- | --- |
-| [Conecta4](projects/Conecta4/README.md) | Two players take turns dropping marks into a six-row, seven-column board. The Java Swing project includes run instructions and screenshots of the opening board and a winning move. |
-| [CineITAM](projects/CineITAM/) | Models cinema ticket purchases with a Swing interface, file input, arrays, and ArrayList. |
-| [Sistemas de Ecuaciones](projects/Sistemas%20de%20Ecuaciones/) | Demonstrates Gauss–Jordan elimination, Cramer’s rule, and chemical equation exercises using matrices and bundled JARs. |
-
-## Exams
-
-### Assessments
-
-| Folder | What it contains |
-| --- | --- |
-| [DiegoHD_Examen3](exams/assessments/DiegoHD_Examen3/Examen/) | Contains a nested Eclipse exam project with lottery simulation and array-processing exercises. |
-| [Examen](exams/assessments/Examen/) | Collects exam exercises for a lottery simulation and matrix operations using arrays and ArrayList. |
-| [Examen2](exams/assessments/Examen2/) | Analyzes words and models a rotisserie menu using arrays and ArrayList. |
-| [ExamenDiegoHD](exams/assessments/ExamenDiegoHD/) | Models a tourism package and exercises it with console input. |
-| [ExamenFinalDiego](exams/assessments/ExamenFinalDiego/) | Combines an intelligence-agency exercise and a file-processing Swing GUI with matrix operations. |
-| [ExamenMildred](exams/assessments/ExamenMildred/) | Adds repeated array values to an ArrayList. |
-
-### Practice
-
-| Folder | What it contains |
-| --- | --- |
-| [PracticaExamenFinal](exams/practice/PracticaExamenFinal/) | Pairs an adviser-management Swing GUI with an ordered ArrayList. |
-| [Pre-2Examen](exams/practice/Pre-2Examen/) | Compares arrays for exact equality and equality under circular rotation. |
-| [PreExamEstacionamiento](exams/practice/PreExamEstacionamiento/) | Models a parking lot with vehicle and person objects, arrays, and ArrayList. |
-| [Repaso3](exams/practice/Repaso3/) | Practices removing duplicate values with arrays and ArrayList. |
+| Interfaces and events | In [ControladorCine.java](projects/CineITAM/src/ControladorCine.java), the inner class implements `ActionListener`. Clicking the button calls its `actionPerformed` method to calculate the ticket total. |
 
 ## Exercises
 
 ### Object-oriented modeling
+
+<details>
+<summary>Browse 23 exercises</summary>
 
 | Folder | What it contains |
 | --- | --- |
@@ -131,21 +71,31 @@ The expected result is `2H2 + O2 --> 2H2O`. On macOS or Linux, use `make test` a
 | [Vivero](exercises/oop/Vivero/) | Models a plant nursery and stores plant objects in an array. |
 | [Zoologico](exercises/oop/Zoologico/) | Models a zoo and snakes using a two-dimensional array. |
 
+</details>
+
 ### Arrays and collections
+
+<details>
+<summary>Browse 9 exercises</summary>
 
 | Folder | What it contains |
 | --- | --- |
 | [ArreglosLab](exercises/arrays-and-collections/ArreglosLab/) | Practices operations on arrays in a console exercise. |
-| [Compania](exercises/arrays-and-collections/Compania/) | Models a company and processes information entered at the console using arrays. |
+| [Compania](exercises/arrays-and-collections/Compania/) | Summarizes twelve months of sales and identifies the months with the highest and lowest sales. |
 | [Fabrica](exercises/arrays-and-collections/Fabrica/) | Calculates rug material use and pricing with console input and an ArrayList. |
 | [Laboratorio](exercises/arrays-and-collections/Laboratorio/) | Computes array unions and removes duplicate values using arrays and ArrayList. |
-| [ManejadorArreglos](exercises/arrays-and-collections/ManejadorArreglos/) | Contains helper methods for array processing. |
+| [ManejadorArreglos](exercises/arrays-and-collections/ManejadorArreglos/) | Computes sums, averages, extrema and counts above a threshold for an array of sales figures. |
 | [ManejadorArreglosIrma](exercises/arrays-and-collections/ManejadorArreglosIrma/) | Demonstrates array operations with generic helpers and ArrayList. |
 | [MatricesLaboratorio](exercises/arrays-and-collections/MatricesLaboratorio/) | Processes student data in a matrix-based lab exercise. |
 | [Matriz](exercises/arrays-and-collections/Matriz/) | Provides matrix operations and a console driver for generic and numeric matrices. |
 | [OficinaGubernamental](exercises/arrays-and-collections/OficinaGubernamental/) | Uses arrays to compare state populations and compute national statistics. |
 
+</details>
+
 ### Algorithms
+
+<details>
+<summary>Browse 10 exercises</summary>
 
 | Folder | What it contains |
 | --- | --- |
@@ -160,14 +110,24 @@ The expected result is `2H2 + O2 --> 2H2O`. On macOS or Linux, use `make test` a
 | [SistemaMeteorológicoNacional](exercises/algorithms/SistemaMeteorol%C3%B3gicoNacional/) | Processes weather information entered through the console. |
 | [Tarea](exercises/algorithms/Tarea/) | Sorts an array in ascending order and searches for a value in the sorted array. |
 
+</details>
+
 ### File I/O
+
+<details>
+<summary>Browse 2 exercises</summary>
 
 | Folder | What it contains |
 | --- | --- |
 | [Company](exercises/file-io/Company/) | Models company expenses and includes console and file-driven examples that use arrays and matrices. |
 | [EjemploArchivos](exercises/file-io/EjemploArchivos/) | Demonstrates reading data from a file with Scanner. |
 
+</details>
+
 ### Swing interfaces
+
+<details>
+<summary>Browse 5 exercises</summary>
 
 | Folder | What it contains |
 | --- | --- |
@@ -177,6 +137,30 @@ The expected result is `2H2 + O2 --> 2H2O`. On macOS or Linux, use `make test` a
 | [ConvertidorMillasAKms](exercises/swing/ConvertidorMillasAKms/) | Converts miles to kilometers through a Swing desktop interface. |
 | [ConvertidorUnidadesGUI](exercises/swing/ConvertidorUnidadesGUI/) | Converts inches to centimeters through a desktop interface using Swing and AWT. |
 
+</details>
+
+## Exams
+
+### Assessments
+
+| Folder | What it contains |
+| --- | --- |
+| [DiegoHD_Examen3](exams/assessments/DiegoHD_Examen3/Examen/) | Contains a nested Eclipse exam project with lottery simulation and array-processing exercises. |
+| [Examen](exams/assessments/Examen/) | Collects exam exercises for a lottery simulation and matrix operations using arrays and ArrayList. |
+| [Examen2](exams/assessments/Examen2/) | Analyzes words and models a rotisserie menu using arrays and ArrayList. |
+| [ExamenDiegoHD](exams/assessments/ExamenDiegoHD/) | Models a tourism package and exercises it with console input. |
+| [ExamenFinalDiego](exams/assessments/ExamenFinalDiego/) | Combines an intelligence-agency exercise and a file-processing Swing GUI with matrix operations. |
+| [ExamenMildred](exams/assessments/ExamenMildred/) | Adds repeated array values to an ArrayList. |
+
+### Practice
+
+| Folder | What it contains |
+| --- | --- |
+| [PracticaExamenFinal](exams/practice/PracticaExamenFinal/) | Pairs an adviser-management Swing GUI with an ordered ArrayList. |
+| [Pre-2Examen](exams/practice/Pre-2Examen/) | Compares arrays for exact equality and equality under circular rotation. |
+| [PreExamEstacionamiento](exams/practice/PreExamEstacionamiento/) | Models a parking lot with vehicle and person objects, arrays, and ArrayList. |
+| [Repaso3](exams/practice/Repaso3/) | Practices removing duplicate values with arrays and ArrayList. |
+
 ## Archive
 
 | Folder | What it contains |
@@ -185,3 +169,57 @@ The expected result is `2H2 + O2 --> 2H2O`. On macOS or Linux, use `make test` a
 | [Panaderia](archive/Panaderia/) | Contains Eclipse project configuration for a bakery exercise. |
 | [Persona](archive/Persona/) | Contains Eclipse project configuration for a person-modeling exercise. |
 | [TareasExtrasDiegoHD](archive/TareasExtrasDiegoHD/) | Collects ZIP archives of extra coursework. |
+
+## Running other examples
+
+Build one folder at a time because several exercises reuse class names. From the repository root, set the first three variables to a row from the table. The script adds any bundled libraries to the classpath and runs the main class from its project folder.
+
+| Project folder | Main class | Source encoding |
+| --- | --- | --- |
+| `projects/CineITAM` | `CineEjecutable` (graphical desktop) | windows-1252 |
+| `projects/Conecta4` | `MainConecta4` (graphical desktop) | UTF-8 |
+| `projects/Sistemas de Ecuaciones` | `GaussJordan` | UTF-8 |
+| `exams/assessments/DiegoHD_Examen3/Examen` | `PruebaSorteo` | windows-1252 |
+| `exercises/swing/ConvertidorUnidadesGUI` | `ConvierteEjecutable` (graphical desktop) | UTF-8 |
+| `exercises/oop/Estudio1` | `Celular` | UTF-8 |
+| `exercises/arrays-and-collections/Compania` | `EjecutableCompania` (include the helper below) | UTF-8 |
+
+```powershell
+$project = 'exercises/oop/Estudio1'
+$main = 'Celular'
+$encoding = 'UTF-8'
+$output = (New-Item -ItemType Directory -Force (Join-Path 'build' $project)).FullName
+$sources = @(Get-ChildItem -LiteralPath (Join-Path $project 'src') -Recurse -Filter '*.java' -File)
+$jars = @(Get-ChildItem -LiteralPath (Join-Path $project 'library') -Filter '*.jar' -File -ErrorAction SilentlyContinue)
+$classPath = (@($output) + @($jars.FullName)) -join [IO.Path]::PathSeparator
+javac -encoding $encoding -cp $classPath -d $output $sources.FullName
+if ($LASTEXITCODE -ne 0) { throw "Compilation failed for $project" }
+
+Push-Location -LiteralPath $project
+try { java '-Duser.language=en' '-Duser.country=US' -cp $classPath $main } finally { Pop-Location }
+```
+
+Use Windows-1252 for Estacionamiento1, Examen and ExamenFinalDiego as well. Some exercises contain model classes without a `main` method.
+
+**Eclipse.** Use **File → Import → General → Existing Projects into Workspace** and select the directory containing the desired `.project` file. Set the source encoding in **Properties → Resource**. For a source-only exercise, create a Java project and add its sources. Import [ManejadorArreglosIrma](exercises/arrays-and-collections/ManejadorArreglosIrma/) and [Matriz](exercises/arrays-and-collections/Matriz/) alongside Company. When compiling Fabrica, include [Circulo.java](exercises/oop/Geometr%C3%ADa/src/Circulo.java) from the geometry exercise.
+
+**Compania.** This exercise uses [ManejadorArreglos.java](exercises/arrays-and-collections/ManejadorArreglos/src/ManejadorArreglos.java) to summarize twelve monthly sales figures. In the PowerShell example, add this line immediately before `javac`. In Eclipse, import both projects into the same workspace.
+
+```powershell
+$sources += Get-Item -LiteralPath 'exercises/arrays-and-collections/ManejadorArreglos/src/ManejadorArreglos.java'
+```
+
+Enter the numbers 1 through 12 in month order. The total is 78, the average is 6.5 and six months exceed the average.
+
+### Chemical equation balancer
+
+The bundled [chembal](projects/Sistemas%20de%20Ecuaciones/chembal/) has its own build. Run its JUnit tests with JDK 8 and GNU Make, then balance a sample equation. In PowerShell, start at the repository root.
+
+```powershell
+Push-Location 'projects/Sistemas de Ecuaciones/chembal'
+mingw32-make test
+java -cp 'build;lib/antlr-3.3-complete.jar' com.berkeleychurchill.chembal.Main 'H2 + O2 = H2O'
+Pop-Location
+```
+
+The expected result is `2H2 + O2 --> 2H2O`. On macOS or Linux, use `make test` and a colon between the two classpath entries.
