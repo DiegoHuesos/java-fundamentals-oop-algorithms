@@ -1,6 +1,6 @@
 # Java Fundamentals, OOP, and Algorithms
 
-Coursework from ITAM’s *Algoritmos y Programas I* course. The Java projects cover object-oriented modeling, algorithms, file processing and desktop interfaces. The [Alice 2 visual programming coursework](https://github.com/DiegoHuesos/alice2-visual-programming-coursework) from the same course includes eight worlds, featuring the interactive underwater scene *Bajo del mar*.
+Coursework from ITAM’s *Algoritmos y Programas I* course. The Java projects cover object-oriented modeling, algorithms, file processing and desktop interfaces. The [Alice 2 visual programming coursework](https://github.com/DiegoHuesos/alice2-visual-programming-oop-coursework) from the same course includes eight worlds, featuring the interactive underwater scene *Bajo del mar*.
 
 ## Build and run
 
