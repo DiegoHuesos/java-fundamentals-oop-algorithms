@@ -71,8 +71,6 @@ Pop-Location
 
 The expected result is `2H2 + O2 --> 2H2O`. On macOS or Linux, use `make test` and a colon between the two classpath entries.
 
-**Historical build artifact.** The archived [CineITAM listener](projects/CineITAM/bin/ControladorCine%24EscuchaCalcula.class) preserves an earlier ticket message. The current listener builds from source.
-
 ## Projects
 
 | Folder | What it contains |
