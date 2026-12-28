@@ -8,6 +8,7 @@ Java coursework from *Algoritmos y Programas I* at ITAM. The exercises progress 
 
 | Project | What to try |
 | --- | --- |
+| [MyChemistry](https://github.com/DiegoHuesos/java-swing-mychemistry-project) | **Course final project.** Search 118 chemical elements and balance molecular equations in a Java Swing desktop app. The standalone repository includes the user manual, project report and build instructions. |
 | [Conecta4](projects/Conecta4/README.md) | Enter two player names and take turns choosing columns until one player connects four marks. The game’s README includes launch instructions and screenshots. |
 | [CineITAM](projects/CineITAM/) | Enter the number of adult and child tickets and a film rating. The Swing controller calculates the price and checks whether children can attend. |
 | [Sistemas de Ecuaciones](projects/Sistemas%20de%20Ecuaciones/) | Explore Gauss–Jordan elimination and Cramer’s rule, or [run the bundled chemical equation balancer](#chemical-equation-balancer). |
