@@ -1,5 +1,5 @@
-/.metadata/
-/.recommenders/
-/build/
+*.class
+.metadata/
+.recommenders/
+build/
 **/.svn/
-/projects/Sistemas de Ecuaciones/chembal/build/

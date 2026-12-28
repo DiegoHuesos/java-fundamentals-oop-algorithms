@@ -48,7 +48,15 @@ The locale options tell Java’s `Scanner` to read the decimal points in the sup
 
 Also use Windows-1252 for CineITAM, Estacionamiento1, Examen and ExamenFinalDiego. Some folders contain model classes without a `main` method. Conecta4 has its own [run instructions and screenshots](projects/Conecta4/README.md).
 
-**Eclipse.** Use **File → Import → General → Existing Projects into Workspace** and select the directory containing the desired `.project` file. Set the source encoding in **Properties → Resource**. For a source-only exercise, create a Java project and add its sources. The original Eclipse classpaths for Compania and Company reference other coursework projects. Import [ManejadorArreglos](exercises/arrays-and-collections/ManejadorArreglos/) alongside Compania, and [ManejadorArreglosIrma](exercises/arrays-and-collections/ManejadorArreglosIrma/) and [Matriz](exercises/arrays-and-collections/Matriz/) alongside Company.
+**Eclipse.** Use **File → Import → General → Existing Projects into Workspace** and select the directory containing the desired `.project` file. Set the source encoding in **Properties → Resource**. For a source-only exercise, create a Java project and add its sources. Import [ManejadorArreglosIrma](exercises/arrays-and-collections/ManejadorArreglosIrma/) and [Matriz](exercises/arrays-and-collections/Matriz/) alongside Company. When compiling Fabrica, include [Circulo.java](exercises/oop/Geometr%C3%ADa/src/Circulo.java) from the geometry exercise.
+
+**Historical build exceptions.** Generated `.class` files are ignored. Three previously tracked files remain:
+
+| Class file | Why it is retained |
+| --- | --- |
+| [Compania.class](exercises/arrays-and-collections/Compania/bin/Compania.class) | The source calls array helper methods missing from the accompanying ManejadorArreglos project. The driver can still be compiled against this class. |
+| [Celular.class](exercises/oop/Estudio1/bin/Celular.class) | The public class is stored in `Perro.java`. The historical Eclipse output records the filename error and throws it when run. |
+| [ControladorCine$EscuchaCalcula.class](projects/CineITAM/bin/ControladorCine%24EscuchaCalcula.class) | The compiled ticket message contains a replacement character where the source reads `niños`. The current listener can be built from source. |
 
 ## Projects
 
