@@ -2,7 +2,7 @@
 
 Java coursework from *Algoritmos y Programas I* at ITAM. The exercises progress from modeling objects and working with arrays to reading files and building interactive desktop applications with Swing. The course’s Alice 2 worlds are in the [companion visual programming repository](https://github.com/DiegoHuesos/alice2-visual-programming-oop-coursework).
 
-[Projects](#projects) · [Build and run](#build-and-run) · [OOP index](#oop-index) · [Exercises](#exercises) · [Exams](#exams) · [Archive](#archive)
+[Projects](#projects) · [Course materials](#course-materials) · [Build and run](#build-and-run) · [OOP index](#oop-index) · [Exercises](#exercises) · [Exams](#exams) · [Archive](#archive)
 
 ## Projects
 
@@ -12,6 +12,17 @@ Java coursework from *Algoritmos y Programas I* at ITAM. The exercises progress 
 | [Conecta4](projects/Conecta4/README.md) | Enter two player names and take turns choosing columns until one player connects four marks. The game’s README includes launch instructions and screenshots. |
 | [CineITAM](projects/CineITAM/) | Enter the number of adult and child tickets and a film rating. The Swing controller calculates the price and checks whether children can attend. |
 | [Sistemas de Ecuaciones](projects/Sistemas%20de%20Ecuaciones/) | Explore Gauss–Jordan elimination and Cramer’s rule, or [run the bundled chemical equation balancer](#chemical-equation-balancer). |
+
+## Course materials
+
+- [Course notes, 2014 (PDF)](docs/Apuntes_Algoritmos_Y_Programas_2014.pdf)
+- [Course presentation (PowerPoint)](docs/Presentacion_Algoritmos_Y_Programas.pptx)
+
+| Exercise workbook edition | PDF |
+| --- | --- |
+| August 2017 | [Part I](docs/workbooks/Ejercicios_Algoritmos_Y_Programas_Agosto_2017_Parte_I.pdf) |
+| August 2018 | [Workbook](docs/workbooks/Ejercicios_Algoritmos_Y_Programas_Agosto_2018.pdf) |
+| January 2019 | [Part I](docs/workbooks/Ejercicios_Algoritmos_Y_Programas_Enero_2019_Parte_I.pdf) · [Part II](docs/workbooks/Ejercicios_Algoritmos_Y_Programas_Enero_2019_Parte_II.pdf) |
 
 ## Build and run
 
