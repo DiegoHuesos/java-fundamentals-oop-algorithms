@@ -197,7 +197,7 @@ public class chEquation{
 		return sb.toString();
 	}
     
-    public static void main(String [] args){
+    public static void main(String[] args) throws InvalidUserInputException {
     	chEquation eq= new chEquation("C3H8 + O2 = CO2 + H2O");
     	System.out.println( eq.matrizToString(eq.Balance()) );
     }

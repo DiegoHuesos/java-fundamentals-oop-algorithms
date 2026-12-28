@@ -45,18 +45,33 @@ The locale options tell Java’s `Scanner` to read the decimal points in the sup
 | `projects/Sistemas de Ecuaciones` | `GaussJordan` | UTF-8 |
 | `exams/assessments/DiegoHD_Examen3/Examen` | `PruebaSorteo` | windows-1252 |
 | `exercises/swing/ConvertidorUnidadesGUI` | `ConvierteEjecutable` (graphical desktop) | UTF-8 |
+| `exercises/oop/Estudio1` | `Celular` | UTF-8 |
+| `exercises/arrays-and-collections/Compania` | `EjecutableCompania` (include the helper below) | UTF-8 |
 
 Also use Windows-1252 for CineITAM, Estacionamiento1, Examen and ExamenFinalDiego. Some folders contain model classes without a `main` method. Conecta4 has its own [run instructions and screenshots](projects/Conecta4/README.md).
 
 **Eclipse.** Use **File → Import → General → Existing Projects into Workspace** and select the directory containing the desired `.project` file. Set the source encoding in **Properties → Resource**. For a source-only exercise, create a Java project and add its sources. Import [ManejadorArreglosIrma](exercises/arrays-and-collections/ManejadorArreglosIrma/) and [Matriz](exercises/arrays-and-collections/Matriz/) alongside Company. When compiling Fabrica, include [Circulo.java](exercises/oop/Geometr%C3%ADa/src/Circulo.java) from the geometry exercise.
 
-**Historical build exceptions.** Generated `.class` files are ignored. Three previously tracked files remain:
+**Compania.** This exercise uses [ManejadorArreglos.java](exercises/arrays-and-collections/ManejadorArreglos/src/ManejadorArreglos.java) to summarize twelve monthly sales figures. In the PowerShell example, add this line immediately before `javac`. In Eclipse, import both projects into the same workspace.
 
-| Class file | Why it is retained |
-| --- | --- |
-| [Compania.class](exercises/arrays-and-collections/Compania/bin/Compania.class) | The source calls array helper methods missing from the accompanying ManejadorArreglos project. The driver can still be compiled against this class. |
-| [Celular.class](exercises/oop/Estudio1/bin/Celular.class) | The public class is stored in `Perro.java`. The historical Eclipse output records the filename error and throws it when run. |
-| [ControladorCine$EscuchaCalcula.class](projects/CineITAM/bin/ControladorCine%24EscuchaCalcula.class) | The compiled ticket message contains a replacement character where the source reads `niños`. The current listener can be built from source. |
+```powershell
+$sources += Get-Item -LiteralPath 'exercises/arrays-and-collections/ManejadorArreglos/src/ManejadorArreglos.java'
+```
+
+Enter the numbers 1 through 12 in month order. The total is 78, the average is 6.5 and six months exceed the average.
+
+**Chemical equation balancer.** To compile the bundled chembal sources and run their JUnit tests, use a JDK 8 and GNU Make. From the repository root on Windows:
+
+```powershell
+Push-Location 'projects/Sistemas de Ecuaciones/chembal'
+mingw32-make test
+java -cp 'build;lib/antlr-3.3-complete.jar' com.berkeleychurchill.chembal.Main 'H2 + O2 = H2O'
+Pop-Location
+```
+
+The expected result is `2H2 + O2 --> 2H2O`. On macOS or Linux, use `make test` and a colon between the two classpath entries.
+
+**Historical build artifact.** The archived [CineITAM listener](projects/CineITAM/bin/ControladorCine%24EscuchaCalcula.class) preserves an earlier ticket message. The current listener builds from source.
 
 ## Projects
 
@@ -105,7 +120,7 @@ Also use Windows-1252 for CineITAM, Estacionamiento1, Examen and ExamenFinalDieg
 | [DatosAlumnos](exercises/oop/DatosAlumnos/) | Models student records and reads student information from the console. |
 | [Estacionamiento](exercises/oop/Estacionamiento/) | Models a parking lot with vehicle objects and a two-dimensional array. |
 | [Estacionamiento1](exercises/oop/Estacionamiento1/) | Contains a second parking-lot exercise that stores vehicles in a two-dimensional array. |
-| [Estudio1](exercises/oop/Estudio1/) | Contains an early console exercise stored in Perro.java with a Celular constructor declaration. |
+| [Estudio1](exercises/oop/Estudio1/) | Constructs a Celular object and prints its default brand and year. |
 | [Fiesta](exercises/oop/Fiesta/) | Models a party and its guests using an array. |
 | [FiestaLupita](exercises/oop/FiestaLupita/) | Contains another party and guest-list exercise using an array. |
 | [Fruteria](exercises/oop/Fruteria/) | Models fruit and demonstrates a fruit-shop scenario. |

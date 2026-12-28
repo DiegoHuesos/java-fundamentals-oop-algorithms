@@ -1,16 +1,28 @@
 
-all: classes jars
+ifeq ($(OS),Windows_NT)
+CPSEP := ;
+else
+CPSEP := :
+endif
 
-classes:
-	javac -cp lib/antlr-3.3-complete.jar -sourcepath sources sources/*.java -d build
+ANTLR := lib/antlr-3.3-complete.jar
+TEST_CP := build$(CPSEP)lib/junit-4.8.2.jar$(CPSEP)$(ANTLR)
+
+.PHONY: all classes jars testclasses test
+all: jars
+
+build tests/build:
+	mkdir "$@"
+
+classes: | build
+	javac -encoding UTF-8 -cp "$(ANTLR)" -sourcepath sources -d build $(wildcard sources/*.java)
 
 jars: classes
 	jar cfm chembal.jar sources/Manifest -C build . 
 	jar cfm chemlet.jar sources/Manifest -C build . 
 
-testclasses: jars
-	javac -cp lib/junit-4.8.2.jar:lib/antlr-3.3-complete.jar:chembal.jar -sourcepath tests tests/*.java -d tests/build
+testclasses: classes | tests/build
+	javac -encoding UTF-8 -cp "$(TEST_CP)" -sourcepath tests -d tests/build $(wildcard tests/*.java)
 
 test: testclasses
-	java -cp lib/junit-4.8.2.jar:chembal.jar:antlr-3.3-complete.jar:tests/build org.junit.runner.JUnitCore MainTest
-	java -cp lib/junit-4.8.2.jar:chembal.jar:antlr-3.3-complete.jar:tests/build org.junit.runner.JUnitCore ChemicalParserTest
+	java -cp "tests/build$(CPSEP)$(TEST_CP)" org.junit.runner.JUnitCore MainTest ChemicalParserTest

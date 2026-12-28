@@ -9,7 +9,7 @@ public class Compania {
 	private String nombre, direccion, ciudad, director;
 	private double [] ventas;
 	private final int NUM_MESES=12; //esto es para fijar el valor de una variable, que no sea != a 12, y se pone en mayus
-	private String []meses={"Ene","Feb", "Mar", "Abr", "May","Jul","Ago", "Sept", "Oct", "Nov", "Dic"};
+	private String []meses={"Ene","Feb", "Mar", "Abr", "May","Jun","Jul","Ago", "Sept", "Oct", "Nov", "Dic"};
 	//constructores
 	public Compania(){
 		ventas=new double[NUM_MESES];
@@ -58,7 +58,7 @@ public class Compania {
 		/*aqui validamos primero que el mes exista para no pedirle que busque una
 		 *ubicacion que no exista y quiebre el programa 
 		 */
-		if (mes>0 && mes<=12)
+		if (mes>0 && mes<=NUM_MESES)
 			monto=ventas[mes-1];
 		else
 			monto=-1;
@@ -71,7 +71,7 @@ public class Compania {
 		 * y en caso de no poderse avisamos al usuario, por eso regresa un boolean
 		 */
 		
-		if(mes>0 && mes<12){
+		if(mes>0 && mes<=NUM_MESES){
 			ventas[mes-1]=monto;
 			resp=true;
 		}
