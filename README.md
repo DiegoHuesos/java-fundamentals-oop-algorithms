@@ -1,6 +1,6 @@
 # Java Fundamentals, OOP, and Algorithms
 
-Java coursework from ITAM’s *Algoritmos y Programas I* course. The repository contains independent exercises in object-oriented modeling, algorithms and data structures, file processing, and desktop interfaces.
+Coursework from ITAM’s *Algoritmos y Programas I* course. The Java projects cover object-oriented modeling, algorithms, file processing and desktop interfaces. The [Alice 2 exercises](#alice-2-exercises) explore the same fundamentals through interactive scenes and animations.
 
 ## Build and run
 
@@ -35,6 +35,21 @@ For the equations example, use `Sistemas de Ecuaciones` and `GaussJordan`. For t
 2. Select a compatible Java runtime. In **Properties → Resource**, set the source encoding to UTF-8 or Windows-1252 as noted in the terminal instructions. Add any bundled `library` JARs to **Java Build Path** if Eclipse reports a missing dependency.
 3. Open the class with `main` and choose **Run As → Java Application**. For source-only exercises, create a Java project and add the exercise’s sources to it.
 
+## Alice 2 exercises
+
+Open a world (`.a2w`) in Alice 2 to inspect its objects, methods and events. Four exercises also have an HTML code listing exported by Alice. Open the HTML file locally in a browser to read the visual program. These listings are static and do not play the scene.
+
+| World | Exercise | Code listing |
+| --- | --- | --- |
+| [Gymnast](alice/gymnast.a2w) | Sequence movement, turns and rolls. | — |
+| [Travel cost](alice/travel-cost.a2w) | Work with distance, days and cost in an arithmetic exercise. | — |
+| [Jumping frog](alice/jumping-frog.a2w) | Define a method for the frog’s jumps. | [HTML](alice/jumping-frog.html) |
+| [Dragon and frog](alice/dragon-and-frog.a2w) | Combine flight and jumping behaviors in one scene. | — |
+| [Castle](alice/castle.a2w) | Coordinate a cast of characters across several scenes. | [HTML](alice/castle.html) |
+| [Heights](alice/heights.a2w) | Track the minimum, maximum and average of a set of heights. | [HTML](alice/heights.html) |
+| [Summations](alice/summations.a2w) | Calculate a sum from user input. | — |
+| [Under the sea](alice/under-the-sea.a2w) | Use separate methods to calculate speed and the number of diving tanks. | [HTML](alice/under-the-sea.html) |
+
 ## Project catalog
 
 Some projects provide classes for other exercises and have no standalone entry point.
@@ -49,6 +64,7 @@ Some projects provide classes for other exercises and have no standalone entry p
 | [CadenasManejador](CadenasManejador/) | Practices string processing in an exercise that includes a person model. |
 | [Calc](Calc/) | Implements a desktop calculator with a Swing view and controller. |
 | [Calculadora](Calculadora/) | Provides basic and trigonometric calculators and includes ArrayList practice. |
+| [CalculadoraGUISWING](CalculadoraGUISWING/) | Early Swing scaffold. Its main method constructs a titled frame but never shows it. |
 | [Calculator](Calculator/) | Implements another desktop calculator with a Swing view and controller. |
 | [CientificoMatematico](CientificoMatematico/) | Models a scientist and evaluates number properties and mathematical functions. |
 | [CineITAM](CineITAM/) | Models cinema ticket purchases with a Swing interface, file input, arrays, and ArrayList. |
