@@ -166,6 +166,12 @@ The first entry is `El dato 0 es: 1.0` and the last is `El dato 9 es: 10.0`. See
 
 ### Practice
 
+Past exam papers for practice:
+
+- [Second midterm, May 2013 (PDF)](docs/practice-exams/Segundo%20Parcial%20-%20May%202013.pdf)
+- [Second midterm, December 2014 (PDF)](docs/practice-exams/Segundo%20Parcial%20-%20Dic%202014.pdf)
+- [Final exam, Spring 2017 (PDF)](docs/practice-exams/Examen%20final_primavera%202017.pdf)
+
 | Folder | What it contains |
 | --- | --- |
 | [PracticaExamenFinal](exams/practice/PracticaExamenFinal/) | Pairs an adviser-management Swing GUI with an ordered ArrayList. |
