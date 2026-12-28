@@ -70,6 +70,7 @@ Some projects provide classes for other exercises and have no standalone entry p
 | [CineITAM](CineITAM/) | Models cinema ticket purchases with a Swing interface, file input, arrays, and ArrayList. |
 | [Compania](Compania/) | Models a company and processes information entered at the console using arrays. |
 | [Company](Company/) | Models company expenses and includes console and file-driven examples that use arrays and matrices. |
+| [Conecta4](Conecta4/README.md) | Two players take turns dropping marks into a six-row, seven-column board. The Java Swing project includes run instructions and screenshots of the opening board and a winning move. |
 | [ConvertidorMillasAKms](ConvertidorMillasAKms/) | Converts miles to kilometers through a Swing desktop interface. |
 | [ConvertidorUnidadesGUI](ConvertidorUnidadesGUI/) | Converts inches to centimeters through a desktop interface using Swing and AWT. |
 | [CuentaBancaria](CuentaBancaria/) | Models a bank account and demonstrates its operations. |
